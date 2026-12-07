@@ -2,32 +2,25 @@
 title: age-plugin-phone
 slug: /products/age-plugin-phone
 sidebar_position: 2
-description: 通过手机授权 age 解密的实验性独立插件，以及中英文产品手册入口。
+description: 在电脑上用 age 加密测试文件，在手机上确认解密请求。查看试用所需的设备和首次操作指南。
 ---
 
 # age-plugin-phone
 
-给文件加密时使用公开收件人地址，解密时在手机上逐次确认。age-plugin-phone 将手机的长期解密
-密钥保留在手机上，电脑只获得本次获准操作所需的文件密钥。
+配对后，你可以在电脑上用 age 加密文件，加密时手机无需在场。当你在配对的电脑上用插件解密时，手机会请你确认这次请求。文件在电脑上解密，长期解密密钥留在手机上。
 
-它通过标准 age 插件接口工作，独立于 Shine；兼容应用使用普通 age 调用即可接入。
-
-:::warning 有限技术测试版
-当前手册以 `0.1.0-beta.2` 为基线，该版本早于协议 v2 冻结。仅适合合成或可丢弃的数据，
-并且需要验证独立恢复收件人。不要用于保护真实秘密。安装包发布不代表所有设备组合均已验证。
+:::warning Beta 2 仅供测试
+请用丢失也无妨的测试文件，不要用这个版本保护真实秘密。首次试用时，加密同一份文件要同时加入手机和独立恢复密钥的收件人地址，再试一次只用恢复密钥解密。
 :::
 
-产品仓库维护完整中英文手册：
+## 第一次试用
 
-- [简体中文手册](https://biulight.github.io/age-plugin-phone/zh-Hans/)
-- [English manual](https://biulight.github.io/age-plugin-phone/)
-- [支持范围与安装条件](https://biulight.github.io/age-plugin-phone/zh-Hans/support)
-- [第一次加密与解密](https://biulight.github.io/age-plugin-phone/zh-Hans/quick-start)
-- [升级、撤销与恢复](https://biulight.github.io/age-plugin-phone/zh-Hans/guides/recovery)
-- [GitHub 仓库](https://github.com/biulight/age-plugin-phone)
-- [Beta 2 发布版本](https://github.com/biulight/age-plugin-phone/releases/tag/v0.1.0-beta.2)
+入门教程使用 Windows 11 或更新版本的 x64 电脑和 Android 手机，两台设备都需要满足硬件要求。macOS 提供实验性源码安装。iPhone 没有公开安装包。
 
-Windows 与 Android 提供主要入门路径；macOS 为实验性源码安装，iOS 限已有开发设备群组，不提供
-外部安装包。具体硬件、连接方式与已知限制以产品手册为准。
+1. [检查我的电脑和手机是否支持](https://biulight.github.io/age-plugin-phone/zh-Hans/support)。
+2. 按电脑系统安装：[Windows 安装指南](https://biulight.github.io/age-plugin-phone/zh-Hans/installation/windows) 或 [macOS 安装指南](https://biulight.github.io/age-plugin-phone/zh-Hans/installation/macos)。
+3. [第一次加密与解密](https://biulight.github.io/age-plugin-phone/zh-Hans/quick-start)会带你通过 USB 配对手机，再用手机和恢复密钥分别打开同一份测试文件。
 
-本站保留产品介绍与入口，不维护另一份命令或恢复说明。
+已经配对过，要升级或更换设备？先读[升级、撤销与恢复](https://biulight.github.io/age-plugin-phone/zh-Hans/guides/recovery)。
+
+[简体中文手册](https://biulight.github.io/age-plugin-phone/zh-Hans/) · [English manual](https://biulight.github.io/age-plugin-phone/) · [Beta 2 下载与发行说明](https://github.com/biulight/age-plugin-phone/releases/tag/v0.1.0-beta.2) · [GitHub 仓库](https://github.com/biulight/age-plugin-phone)

@@ -1,43 +1,55 @@
 # Documentation review report format
 
-Use the smallest report that still makes the review auditable. Omit empty sections.
+Use the smallest report that makes the decision and result clear. The headings below describe
+what to report, not a mandatory layout; a small change may use a few sentences. Keep maintenance
+and validation evidence out of the user manual unless it helps the reader perform the task.
 
-## Outcome
+## Outcome and scope
 
-State whether documentation was updated, found current, or blocked. Include the review mode and comparison range.
+State whether the review or update is complete or blocked. Identify the target version and scoped
+pages/chapters; include a commit range only for behavior-driven reviews.
 
-## Change mapping
+## Documentation-impact decision
 
-For a bilingual product manual, use this table:
+For product-change and release reviews, connect the before/after user task to the documentation
+action. Explain why public instructions needed an edit or already remained correct and sufficient.
+Existing inaccuracies, omissions, or locale disagreements justify correction without a product
+behavior change. Do not turn each implementation fix or test case into a separate entry.
 
-| User-visible change | Classification | English page | Simplified Chinese page | Evidence |
-| --- | --- | --- | --- | --- |
-| Short behavior description | installation / guide / reference / troubleshooting / knowledge | Path or none | Path or none | Command definition, parser, test, or release artifact |
+For a single decision, use a sentence naming the user need, destination/locales or no-edit reason,
+and supporting evidence. Use a table only when several distinct impacts benefit from comparison:
 
-Use `none — no documentation impact` only with a concrete reason.
+| User-task change | Documentation decision | Destination/locales | Evidence |
+| --- | --- | --- | --- |
+| Changed task or existing content gap | Update / correct / already covered / no public impact | Owning pages or none | Target-version definition, implementation, test, or release artifact |
 
-## Repository impact
+For content reviews, identify the existing task and the requested reading improvement without
+inventing a behavior change or commit comparison. For route migrations, describe the navigation
+change and compatibility handling.
 
-Summarize separately:
+## Content review
 
-- Product repository: manual and product-owned documentation changes.
-- Public documentation repository: portal, knowledge, and legacy route changes.
-- Private documentation repository: synchronized public inputs and internal extensions.
+Give the chapter-level verdict separately from tool results: can the intended reader follow the
+prerequisites, actions, expected results, and recovery? Summarize the meaningful content choices
+(retained, removed, merged, or reordered), preservation of necessary warnings, and semantic parity
+between supported locales where applicable. Name the affected chapter; avoid a sentence-by-sentence audit or repeating all
+unchanged boundaries. If public prose stays unchanged, explain why it still serves the task and
+needs no correction. Identify unresolved content issues independently of technical check failures.
 
-When another repository is affected but outside the authorized write scope, label it `follow-up`, not `completed`.
+## Technical verification
 
-## Verification
+List checks actually run and their results; identify any required checks not run or blocked.
+Include applicable command, link, locale inventory, type/build, and generated-page checks.
+Distinguish pre-existing failures from introduced ones. Report a failed check even when the prose
+is ready, and unresolved content issues even when builds pass. Checks performed early as evidence
+still belong here; they do not replace the content-review verdict.
 
-List only checks actually run, with pass/fail status. Include representative route or generated-page inspection for locale or redirect changes.
+## Repository impact and follow-ups
 
-## Risks and follow-ups
+Identify repositories changed and unresolved work only when relevant. Distinguish product-owned
+manuals, portal/navigation content, and private extensions. Another repository outside the
+requested write scope is a follow-up, not a completed update.
 
-Report:
-
-- incomplete locale coverage
-- behavior that could not be verified
-- route changes without compatibility handling
-- private documentation requiring an authorized follow-up
-- pre-existing warnings that may affect future releases
-
-Do not include credentials, private hostnames, personal filesystem paths, or sensitive command output.
+Report incomplete locale coverage, unverified behavior, missing redirect handling, authorized
+private-document follow-up, and consequential pre-existing warnings when applicable. Do not
+include credentials, private hostnames, personal paths, or sensitive command output.
