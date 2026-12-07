@@ -28,3 +28,4 @@ sidebar_position: 1
 - [使用 step-ca 为内网域名签发和自动续期证书](./step-ca-internal-certificate.md)
 - [在 WSL 中让 GitHub Actions self-hosted runner 随 Windows 登录启动](./wsl-github-actions-runner-autostart.md)
 - [通过 CLIProxyAPI 让 Claude Code 使用 GPT](./claude-code-cliproxyapi-codex-login.md)
+- [让 Windows SSH 登录默认使用 PowerShell 7](./windows-ssh-powershell.md)
