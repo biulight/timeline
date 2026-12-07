@@ -1,0 +1,4 @@
+interface:
+  display_name: "Biulight Docs Review"
+  short_description: "Review and update bilingual cross-repository documentation"
+  default_prompt: "Use $biulight-docs-review to assess the requested documentation impact, edit where needed, and report chapter-level content review separately from technical verification."
