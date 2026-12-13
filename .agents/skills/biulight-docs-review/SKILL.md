@@ -39,12 +39,12 @@ Map content before editing:
 | Product behavior, commands, configuration, compatibility, releases | Product repository | Product implementation and release artifacts |
 | Migrated public user manual | Product repository | English manual plus localized translations |
 | Product portal, public reusable knowledge, blog content | Public documentation repository | Portal, compatibility redirects, knowledge, blog |
-| Private hosts, certificates, credentials, internal operations | Private documentation repository | Internal extension pages and metadata |
+| Private hosts, network topology, deployment overlays, internal product docs | Private documentation repository | Internal overlays, internal product extensions, metadata |
 
 Follow these boundaries:
 
 - Never recreate a migrated product manual in the public documentation repository.
-- Never place secrets, private hosts, private paths, or internal procedures in public content.
+- Never place secrets, credentials, or private keys in any documentation repository (public or private); never place private hosts, private paths, or internal procedures in public content.
 - Never edit generated synchronized content in the private repository; edit its authoritative source or the private overlay.
 - Do not modify another repository merely because it may be affected. Cross repository writes require the user's request to include that scope; otherwise report the follow-up.
 - Preserve unrelated working-tree and staged changes.
@@ -58,6 +58,9 @@ For `content-review`:
    before inspecting implementation; consult product evidence where needed to confirm facts.
 3. State the content scope instead of inventing a commit comparison. Follow adjacent references only
    as needed for context, relocation, or link checks; do not expand into unrelated pages or repositories.
+4. When reviewing a public hub (`docs/knowledge/` and `blog/`), verify that evergreen troubleshooting
+   takeaways flow back into knowledge guides instead of drifting as duplicate blog/knowledge copies,
+   and flag unreferenced attachments or leftover drafting artifacts.
 
 For `product-change`:
 
@@ -74,7 +77,8 @@ For `release-review`:
 For `route-migration`:
 
 1. Compare existing and proposed routes, slugs, locale prefixes, and base URLs.
-2. Inventory inbound portal links, compatibility pages, canonical URLs, and private references.
+2. Inventory inbound portal links, compatibility pages, canonical URLs, and downstream private-site
+   sidebars, sync scripts, and internal links when synced public directories or routes move.
 
 ## Follow the content workflow
 
@@ -176,17 +180,25 @@ For migrated manual routes:
 3. Keep compatibility pages out of normal navigation and search indexing when supported.
 4. Do not copy the destination page's full content into the compatibility page.
 
-Update `last_migrated_ref` and `last_migrated_version` only for a migration event, not for routine product manual reviews.
+Update `last_migrated_ref` and `last_migrated_version` only for a migration event, not for routine product manual reviews. When removing or moving synced public directories or routes in the public documentation repository, report downstream private-site sidebar and link impact as a follow-up unless private scope is also authorized.
 
 ## Review private documentation impact
 
 When private scope is authorized:
 
-1. Synchronize public content using the private repository's documented workflow.
-2. Keep public English and Simplified Chinese manuals generated from their authoritative product sources.
-3. Apply internal extension content after public synchronization.
-4. Validate publication metadata and ensure internal-only pages cannot acquire public targets accidentally.
-5. Verify that internal links and command examples still match current product behavior.
+1. Prefer **Base + Overlay**: maintain generic reusable baselines in public sources, and keep only
+   real topology, deployment parameters, internal product docs, and operational deltas in the
+   private repository as `publication: internal-only` (linking back to the public base) rather than
+   duplicating full guides. Reserve `publication: sanitized` for rare indivisible derivations.
+2. Synchronize public content using the private repository's documented workflow.
+3. Keep synchronized public manuals generated from their authoritative product sources for the
+   locales enabled by the private site; do not fork or edit generated copies.
+4. Apply internal extension content (`docs/internal/`, `docs/products/<product>/internal/`, and
+   `blog/internal/`) after public synchronization.
+5. Validate publication metadata: ensure `internal-only` pages cannot acquire public targets
+   accidentally, and confirm `sanitized` targets exist in their declared public repository.
+6. Verify that internal links, source badges, and command examples still match current product
+   behavior.
 
 Never expose private values in examples, logs, diffs, or the final report.
 
@@ -200,8 +212,8 @@ Select additional checks for the actual change and risk:
 - validate changed commands/options and configuration examples against the target version
 - check links and anchors; check inbound links and redirects when routes move
 - run locale inventory checks, applicable type checks, and the required documentation build
-- inspect representative generated pages in both locales; verify canonical URLs and edit links
-  when affected
+- inspect representative generated pages in affected locales; verify canonical URLs, edit links,
+  rendered sidebars, and `sitemap.xml` when routes, categories, or `unlisted` pages change
 - run `git diff --check` and inspect `git status --short` for unintended changes
 
 Instruction-only skill edits need frontmatter, reference, consistency, and whitespace checks;
