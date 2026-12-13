@@ -1,6 +1,8 @@
 ---
 title: 让 Windows SSH 登录默认使用 PowerShell 7
-sidebar_position: 8
+description: 在 Windows OpenSSH Server 上将默认 Shell 切换为 PowerShell 7，附变更前快照、配置验证与双分支回滚。
+tags: [windows, ssh, powershell, terminal]
+sidebar_position: 9
 ---
 
 # 让 Windows SSH 登录默认使用 PowerShell 7
@@ -53,13 +55,13 @@ New-ItemProperty `
     -Force
 ```
 
-这一步只设置 SSH 启动的程序，不会创建或修改个人配置文件。先直接建立新连接验证；本次实测中无需重启 `sshd`，已有会话也不会切换 Shell。
+这一步只设置 SSH 启动的程序，不会创建或修改个人配置文件。先直接建立新连接验证；通常无需重启 `sshd`，已有会话也不会切换 Shell。
 
 ## 3. 重新连接并验证个人配置文件
 
 从客户端另开一个终端连接。将 `<WINDOWS_SSH_HOST>` 替换为自己的主机名或 SSH 别名：
 
-```sh
+```bash
 ssh <WINDOWS_SSH_HOST>
 ```
 
@@ -104,7 +106,7 @@ Remove-ItemProperty -Path 'HKLM:\SOFTWARE\OpenSSH' -Name DefaultShell
 
 恢复后重新建立 SSH 会话，确认启动的是原来的 Shell。
 
-## 相关内容
+## 参考资料
 
 - [Microsoft Learn：配置 Windows OpenSSH 默认 Shell](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration#configuring-the-default-shell-for-openssh-in-windows)
 - [Microsoft Learn：PowerShell 配置文件](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)

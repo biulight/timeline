@@ -1,16 +1,20 @@
 ---
-title: 使用Github自动交付前端制品
+title: '[归档] 使用 GitHub Actions 自动交付前端制品'
+slug: /archive-deploy-frontend-by-github-actions
+description: 2025 年早期 GitHub Actions + ssh-deploy 前端部署历史记录（已归档）。
 authors: biulight
-tags: [Linux, Ubuntu, Deploy, GitHub, CI/CD]
+tags: [archived, ci-cd, linux, git]
 ---
 
-怎样通过 Github 自动交付前端编译产物？
+怎样通过 GitHub Actions 自动交付前端编译产物？（历史归档记录）
 
 <!--truncate-->
 
-本文保留 2025 年的部署示例和 Action 版本。新建流水线请结合[可复用 GitHub Actions 流程](/developing/Deps/github-actions)选择当前受支持的版本。
+:::warning 历史归档
+本文仅保留 2025 年的部署过程记录，相关旧 Secret 名称、Node 18 及 Action 版本均已过时，请勿直接复制到新项目。新建流水线请参考[设计可复用的 GitHub Actions 流程](/knowledge/github-actions)。
 
-其中 `ssh-deploy@v2.2.11` 的[实现](https://github.com/easingthemes/ssh-deploy/blob/v2.2.11/src/index.js)固定使用 `StrictHostKeyChecking=no`，不会严格验证服务器身份。不要把这个历史版本直接用于新的生产流水线；应采用支持校验已核实服务器公钥的部署方案。
+其中 `ssh-deploy@v2.2.11` 的[实现](https://github.com/easingthemes/ssh-deploy/blob/v2.2.11/src/index.js)固定使用 `StrictHostKeyChecking=no`，不会严格验证服务器身份；新流水线应采用支持校验已核实服务器公钥的部署方案。
+:::
 
 ## 准备
 
@@ -68,7 +72,7 @@ sudo chmod 755 /path/to/folder
 #### 服务器侧
 
 :::tip
-使用 `ssh` 登录服务器，需要使用一组秘钥对，其中公钥设置到服务器 `~/.ssh/authorized_keys` 文件中，私钥设置在客户端
+使用 `ssh` 登录服务器，需要使用一组密钥对，其中公钥设置到服务器 `~/.ssh/authorized_keys` 文件中，私钥设置在客户端
 :::
 
 1. 登录新创建的用户
@@ -106,7 +110,7 @@ vim 是 linux 常用的终端编辑器，常见命令如下
 
 1. `:wq` 保存并退出
 2. `i` 进入输入视图
-   :::
+:::
 
 #### Github 配置
 
@@ -140,7 +144,7 @@ deploy.example.com
 - **ALY_USER:** 服务器配置的部署用户名
 - **ALY_HOST:** 服务器域名
 - **ALY_SSH_TOKEN:** 通过`ssh-keygen` 生成的私钥
-  :::
+:::
 
 #### 项目 workflow 配置
 
@@ -214,9 +218,9 @@ jobs:
 
 1. 通常，Nginx 的虚拟主机配置位于`/etc/nginx/sites-available/`目录下。如果已经有针对`timeline`的配置文件，可以直接编辑它；否则，创建一个新的配置文件。
 2. 启用配置文件，需要在 `/etc/nginx/sites-enabled/`目录下有对应配置文件的映射。
-   :::
+:::
 
-3. 新增配置文件
+1. 新增配置文件
 
 ```nginx title="/etc/nginx/sites-available/timeline"
 server {

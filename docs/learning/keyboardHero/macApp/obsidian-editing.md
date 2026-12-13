@@ -1,11 +1,11 @@
 ---
 title: "Obsidian-03- 内容编辑"
-sidebar_position: 12
+sidebar_position: 3
 ---
 
 # 在 Obsidian 中练习内容编辑
 
-先[启用 Vim 模式](./10%20Obsidian中的vim.md)，再在可丢弃的笔记副本中练习，避免覆盖重要内容。
+先[启用 Vim 模式](./obsidian-vim-mode.md)，再在可丢弃的笔记副本中练习，避免覆盖重要内容。
 
 ## 操作
 
@@ -25,4 +25,4 @@ sidebar_position: 12
 
 ## 继续学习
 
-Markdown 标题、列表和链接仍按 Obsidian 的格式语法编写；Vim 只改变编辑操作方式。更多组合动作见 [Vim 基础教程](../vim/index.md)，文件操作见[文件常用命令](./11%20Obsidian-文件常用命令.md)。
+Markdown 标题、列表和链接仍按 Obsidian 的格式语法编写；Vim 只改变编辑操作方式。更多组合动作见 [Vim 基础教程](../vim/index.md)，文件操作见[文件常用命令](./obsidian-command-palette.md)。

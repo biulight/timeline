@@ -1,5 +1,7 @@
 ---
 title: 使用 step-ca 为受控私网签发和自动续期证书
+description: 在受控私网中部署 step-ca，通过 ACME / Certbot 或受控脚本签发与自动续期 HTTPS 证书，并安全重载 Nginx。
+tags: [step-ca, tls, pki, nginx, certbot, operations]
 sidebar_position: 5
 ---
 
@@ -32,8 +34,12 @@ sidebar_position: 5
 | `<PRIVATE_SUFFIX>` | 私有 DNS 后缀，不含开头的点 |
 | `<ROOT_FINGERPRINT>` | 根证书 SHA-256 fingerprint |
 | `<CA_CONTAINER>` | step-ca 容器名称 |
+| `<STEP_CA_VERSION>` | 固定的 `smallstep/step-ca` 镜像版本标签 |
+| `<CA_WORKDIR>` | step-ca 的 Compose 工作目录 |
 | `<ACME_WEBROOT>` | HTTP-01 挑战文件根目录 |
 | `<NGINX_CERT_DIR>` | 受控的 Nginx 证书目录 |
+| `<UPSTREAM_HOST>` | Nginx 反向代理的上游服务地址 |
+| `<UPSTREAM_PORT>` | Nginx 反向代理的上游服务端口 |
 
 本文将 CA 仅绑定到 `<PRIVATE_NETWORK_IP>:9443`；容器内部仍监听 `9000`。防火墙应仅允许
 `<PRIVATE_NETWORK_CIDR>` 访问 CA 的 `9443`，并按服务需要限制 `80` 与 `443`。
@@ -102,7 +108,8 @@ cd /opt/step-ca
 ```yaml
 services:
   step-ca:
-    image: smallstep/step-ca:latest
+    # 生产环境建议固定到已验证的版本号或镜像摘要，避免无意升级破坏兼容
+    image: smallstep/step-ca:<STEP_CA_VERSION>
     container_name: <CA_CONTAINER>
     restart: unless-stopped
     environment:
@@ -242,7 +249,8 @@ sudo env REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
 
 ```nginx
 server {
-    listen <PRIVATE_NETWORK_IP>:443 ssl http2;
+    listen <PRIVATE_NETWORK_IP>:443 ssl;
+    http2 on;
     server_name <SERVICE_DOMAIN>;
 
     ssl_certificate     /etc/letsencrypt/live/<SERVICE_DOMAIN>/fullchain.pem;
@@ -543,7 +551,7 @@ dns:
 ### macOS 引导出现 EOF
 
 `HTTP_PROXY`、`HTTPS_PROXY` 或 `ALL_PROXY` 可能把私网 CA 请求转发给代理。使用前文的
-`env -u ...` 命令暂时绕过，或在本机的代理绕过清单中加入 CA 名称、服务名称和私网地址。
+`env -u ...` 命令暂时绕过，或按[终端代理误拦截 ZeroTier 私有域名的排查与修复](./terminal-proxy-no-proxy-zerotier.md)在本机代理绕过清单中加入 CA 名称、服务名称和私网地址。
 
 ## 备份与恢复边界
 
@@ -553,7 +561,8 @@ dns:
 
 ## 参考资料
 
+- [使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络](./zerotier-coredns-split-dns.md)
+- [使用 acme.sh 为 Nginx UI 管理的站点配置 HTTPS](./nginx-ui-https-certificate.md)（公网域名场景）
 - [Docker Compose exec：按服务名执行](https://docs.docker.com/reference/cli/docker/compose/exec/)
 - [Smallstep：证书续期](https://smallstep.com/docs/step-cli/reference/ca/renew/)
-
 - [Certbot：更换 ACME 服务与私有 CA 信任](https://eff-certbot.readthedocs.io/en/stable/using.html#changing-the-acme-server)

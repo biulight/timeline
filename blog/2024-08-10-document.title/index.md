@@ -1,7 +1,9 @@
 ---
-title: Watch document.title
+title: 监听异步变更的 document.title
+slug: /watch-document-title
+description: 在单页面应用中监听异步更新的 document.title，解决埋点 SDK 页面进入事件标题为空的问题。
 authors: biulight
-tags: [Web, Supervisory control]
+tags: [frontend]
 ---
 
 埋点监控 SDK `ENTER` 事件怎样获取到页面标题？

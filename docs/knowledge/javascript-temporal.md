@@ -1,14 +1,15 @@
 ---
 title: Temporal：现代日期、时间与时区 API
-description: 使用 Temporal 正确表达日期、时刻、时区和日历，并逐步在前端采用。
-sidebar_position: 3
+description: 使用 Temporal 正确表达时刻、纯日期、时区和日历，并结合目标运行时审慎评估前端落地策略。
+tags: [frontend, javascript, temporal]
+sidebar_position: 12
 ---
 
 # Temporal：现代日期、时间与时区 API
 
 当应用要处理“某地的 9:30”“下个月的同一天”或夏令时切换时，`Temporal` 比 `Date` 更适合表达业务含义：日期、时刻、时区和日历分别使用不同类型，避免无意中把业务日期转换到另一天。
 
-`Temporal` 是独立的现代时间 API 专题，并非 [ES2026 的 8 项 ECMA-262 新能力](./es2026)。标准提案与实现进度以 [TC39 Temporal 仓库](https://github.com/tc39/proposal-temporal)为准；上线前必须按目标运行时实际测试。
+`Temporal` 是独立的现代时间 API 专题，排期在 ES2027（ECMA-262），不属于 ES2026。标准提案与实现进度以 [TC39 Temporal 仓库](https://github.com/tc39/proposal-temporal)为准；上线前必须按目标运行时实际测试。
 
 ## 先选对时间类型
 

@@ -1,6 +1,8 @@
 ---
 title: 在 WSL 中让 GitHub Actions self-hosted runner 随 Windows 登录启动
-sidebar_position: 6
+description: 使用 Windows 任务计划程序与 WSL systemd 让自托管 GitHub Actions runner 随登录自动恢复，并排查代理继承故障。
+tags: [wsl, github-actions, windows, systemd, operations]
+sidebar_position: 7
 ---
 
 # 在 WSL 中让 GitHub Actions self-hosted runner 随 Windows 登录启动
@@ -33,6 +35,8 @@ GitHub Actions self-hosted runner
 - Windows 登录账户有创建计划任务的权限。本文使用“登录时”触发器；若改用“开机时”，须自行确认任务使用的 Windows 账户与 WSL 用户映射符合预期。
 
 > 修改 `/etc/wsl.conf` 后必须重启所有 WSL 实例；`wsl --shutdown` 会立即停止其中正在运行的服务与任务。
+>
+> 安全边界：不要将 self-hosted runner 直接暴露给不受信任的公开仓库 PR 触发，避免外部提交在宿主机或内网环境执行任意代码。
 
 ## 1. 启用并验证 systemd
 
@@ -161,7 +165,7 @@ sudo ./svc.sh uninstall
 
 ### 服务已是 `active`，GitHub 仍显示 `Offline`
 
-这通常不是 runner 未启动。一次实际排查中，`actions.runner.*.service` 与 `Runner.Listener` 都在运行，但日志中的 `Location.GetConnectionData` 请求持续超时；在交互式 shell 执行 `setproxy http` 后运行 `./run.sh` 又能立刻上线。
+这通常不是 runner 未启动。一次实际排查中，`actions.runner.*.service` 与 `Runner.Listener` 都在运行，但日志中的 `Location.GetConnectionData` 请求持续超时；在交互式 shell 启用代理后手动运行 `./run.sh` 又能立刻上线。
 
 根因是交互式 shell 的代理函数只修改当前 shell 环境。systemd 不会读取 `~/.bashrc`、`~/.zshrc`，也不会继承已经退出的 shell 的 `HTTP_PROXY` / `HTTPS_PROXY`。因此，服务必须通过 systemd 配置显式获得代理变量。
 
@@ -200,8 +204,9 @@ sudo systemctl show <UNIT> -p Environment
 
 服务应为 `active`，且环境中包含代理变量；GitHub 中的 runner 通常会在数秒内变为 `Idle`。不要将某次解析到的 Actions IP 写死到防火墙或文档中，优先允许 GitHub 官方公布的 Actions 域名和网络范围。
 
-## 相关内容
+## 参考资料
 
+- [设计可复用的 GitHub Actions 流程](./github-actions.md)
 - [Microsoft Learn：在 WSL 中使用 systemd](https://learn.microsoft.com/windows/wsl/systemd)
 - [Microsoft Learn：WSL 基本命令](https://learn.microsoft.com/windows/wsl/basic-commands)
 - [GitHub Docs：将 self-hosted runner 配置为服务](https://docs.github.com/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application?platform=linux)

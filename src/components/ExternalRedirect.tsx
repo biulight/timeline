@@ -3,9 +3,13 @@ import Head from '@docusaurus/Head';
 
 type Props = {
   to: string;
+  productName?: string;
 };
 
-export default function ExternalRedirect({to}: Props): React.JSX.Element {
+export default function ExternalRedirect({
+  to,
+  productName = 'Shine',
+}: Props): React.JSX.Element {
   useEffect(() => {
     window.location.replace(to);
   }, [to]);
@@ -17,7 +21,7 @@ export default function ExternalRedirect({to}: Props): React.JSX.Element {
         <link rel="canonical" href={to} />
       </Head>
       <p>
-        Shine 手册已迁移到产品仓库。若页面没有自动跳转，请
+        {productName} 手册已迁移到产品仓库。若页面没有自动跳转，请
         <a href={to}>打开新页面</a>。
       </p>
     </>

@@ -1,8 +1,9 @@
 ---
 title: AI 参与生产系统迁移：把模型能力放进可验证的交付流程
 slug: /ai-in-production-migration
+description: 总结在缺少文档的生产系统迁移中引入 AI 的可验证交付流程：事实盘点、分批执行、真实误判案例与仓库记忆架构。
 authors: biulight
-tags: [AI, Claude Code, Fable, Opus, Sonnet, Software Engineering, Migration]
+tags: [ai, migration, frontend]
 ---
 
 AI 可以很快读完一个仓库、列出迁移清单、批量修改代码；但在一个缺少业务和技术文档、仍在生产运行的
