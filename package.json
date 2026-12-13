@@ -5,7 +5,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build",
+    "build": "pnpm check:highlight && docusaurus build && node scripts/check-highlight-build.mjs",
+    "check:highlight": "node scripts/check-highlight.mjs",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
@@ -31,6 +32,7 @@
     "@docusaurus/types": "3.10.2",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.3",
+    "mdast-util-from-markdown": "2.0.2",
     "typescript": "6.0.3"
   },
   "browserslist": {
