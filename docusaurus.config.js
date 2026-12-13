@@ -2,8 +2,7 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 const { themes } = require('prism-react-renderer');
-const lightTheme = themes.github;
-const darkTheme = themes.dracula;
+const {additionalLanguages} = require('./src/prism-common');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -186,9 +185,15 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} Biulight. Built with Docusaurus.<br /><a href="//beian.miit.gov.cn">苏ICP备2020068292号-3</a>`,
       },
       prism: {
-        theme: lightTheme,
-        darkTheme: darkTheme,
-        additionalLanguages: ['dns-zone-file'],
+        theme: {
+          ...themes.github,
+          styles: [...themes.github.styles, {types: ['shine-command'], style: {color: '#16713b'}}],
+        },
+        darkTheme: {
+          ...themes.dracula,
+          styles: [...themes.dracula.styles, {types: ['shine-command'], style: {color: '#50fa7b'}}],
+        },
+        additionalLanguages,
       },
       algolia: {
         // Algolia 提供的应用 ID

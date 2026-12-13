@@ -40,6 +40,24 @@ pnpm build
 pnpm typecheck
 ```
 
+## 代码块高亮
+
+在 `src/prism-common.js` 维护额外加载的语言、别名和 Corefile 基础规则。
+`cmd` 使用 Batch，`dotenv` 使用 Properties，`vue` 仅按模板标记解析。
+用 `text` 或 `txt` 标注纯文本。运行 `pnpm check:highlight` 可定位未注册的语言，
+`pnpm build` 还会检查生成页面的语法标记。
+
+构建只使用仓库内的 Shine 规则副本。当前副本来自
+[Shine 4fefa63a](https://github.com/biulight/shine/blob/4fefa63a91208354d58c8dbc361f98d973ba01ca/website/src/prism-shine.js)。
+需要更新时，在本仓库根目录按需复制已审查的上游文件，保留许可证，复核差异并更新上面的来源链接。
+
+```bash
+cp ../shine/website/src/prism-shine.js src/vendor/shine/
+cp ../shine/LICENSE src/vendor/shine/
+git diff -- src/vendor/shine/
+pnpm build
+```
+
 ## 维护文档
 
 产品仓库是行为、命令、配置、兼容性和版本信息的事实来源；已迁移的中英文用户手册也由产品仓库维护，本仓库负责产品入口、通用知识和博客。不要根据 issue、计划或 TODO 推测尚未发布的行为，也不要机械复制产品 README。
