@@ -1,7 +1,6 @@
 ---
 title: "Obsidian-02- 文件常用命令"
-id: 11
-sidebar_position: 11
+sidebar_position: 2
 ---
 
 # 用命令面板管理 Obsidian 笔记
@@ -19,6 +18,6 @@ Vim 模式负责编辑笔记内容；新建、打开和重命名文件，使用 
 
 ## 相关内容
 
-- [内容编辑](./12%20Obsidian-内容编辑.md)
+- [内容编辑](./obsidian-editing.md)
 - [Obsidian 命令面板](https://obsidian.md/help/plugins/command-palette)
 - [Obsidian 快捷键](https://obsidian.md/help/hotkeys)

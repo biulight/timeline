@@ -1,13 +1,14 @@
 ---
-title: SSH登录多个github账户
+title: SSH 登录多个 GitHub 账户
+slug: /ssh-multiple-github-accounts
+description: 在同一台电脑上为多个 GitHub 账户配置独立的 SSH 密钥与 Host 别名。
 authors: biulight
-tags: [git, ssh, github]
+tags: [git]
 ---
 
-在同一台电脑上，如何配置多个SSH Key？
-<!--truncate-->
+在同一台电脑上，如何配置多个 SSH Key？
 
-<!-- # 同一个电脑用户ssh同时使用多个github账户 -->
+<!--truncate-->
 
 ## 背景
 

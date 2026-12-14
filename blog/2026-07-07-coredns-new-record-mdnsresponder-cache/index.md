@@ -1,8 +1,9 @@
 ---
 title: 新增了一条 CoreDNS 记录却解析不出来：从怀疑 Surge、Proxifier 到重启 mDNSResponder
 slug: /coredns-new-record-mdnsresponder-cache
+description: 记录自建 CoreDNS 新增私有域名后在 macOS 持续报 NXDOMAIN 的排查过程，定位到 mDNSResponder 负缓存与代理规则边界。
 authors: biulight
-tags: [macOS, CoreDNS, DNS, Troubleshooting]
+tags: [macos, dns, troubleshooting]
 ---
 
 给自建的私有域名新增了一条 CoreDNS 记录，`ping` 却始终报"无法解析主机"，而同一个域名后缀下
@@ -15,7 +16,7 @@ tags: [macOS, CoreDNS, DNS, Troubleshooting]
 
 ## 背景
 
-设备已经通过 `shine sys apply split-dns` 把私有域名后缀交给自建 CoreDNS 解析,具体原理见
+设备已经通过 `shine sys apply split-dns` 把私有域名后缀交给自建 CoreDNS 解析，具体原理见
 [使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络](/knowledge/zerotier-coredns-split-dns)。
 这次是往 CoreDNS 的 `Corefile` 里新增了一条 `hosts` 记录：
 
@@ -41,8 +42,8 @@ PING nginx-ui.example.internal (10.20.30.10): 56 data bytes
 64 bytes from 10.20.30.10: icmp_seq=0 ttl=64 time=11.383 ms
 ```
 
-同一个域名后缀、同一台 CoreDNS、同一个目标 IP，新记录解析不出来，旧记录完全正常。这种"只有
-新东西不行"的现象,比单纯的"DNS 全部失效"更容易让人误判方向。
+同一个域名后缀、同一台 CoreDNS、同一个目标 IP，新记录解析不出来，旧记录完全正常。这种“只有
+新东西不行”的现象，比单纯的“DNS 全部失效”更容易让人误判方向。
 
 ## 先排除服务端
 
@@ -63,7 +64,7 @@ dig @10.20.30.10 blog.example.internal
 而这台机器上 Surge 的 Network Extension 处于 `activated enabled` 状态，很自然地怀疑是 Surge
 的 Enhanced Mode（TUN 模式）把 DNS 流量整体接管了。
 
-但这个方向被用户当场否掉：Surge 既没开系统代理，也没开 TUN 模式，只是用来暴露一个代理接口。
+但很快排除了这个方向：Surge 既没开系统代理，也没开 TUN 模式，只是用来暴露一个代理接口。
 后面证实这个怀疑确实是误判——`feth` 网卡另有来源，和 Surge 是否处于 Enhanced Mode 无关。
 
 ## 第二个怀疑对象：Proxifier

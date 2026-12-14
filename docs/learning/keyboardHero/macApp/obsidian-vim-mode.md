@@ -1,7 +1,6 @@
 ---
 title: "Obsidian-01- 开启 Vim 模式"
-id: 10
-sidebar_position: 10
+sidebar_position: 1
 ---
 
 # 在 Obsidian 中开启 Vim 模式
@@ -25,5 +24,5 @@ sidebar_position: 10
 ## 接下来
 
 - [Vim 起步](../vim/起步.md)：学习基础编辑动作。
-- [文件常用命令](./11%20Obsidian-文件常用命令.md)：使用命令面板管理笔记。
+- [文件常用命令](./obsidian-command-palette.md)：使用命令面板管理笔记。
 - [Obsidian 官方设置说明](https://obsidian.md/help/settings)。

@@ -44,9 +44,9 @@ Karabiner-Elements 不是所有 Mac 用户都必须安装的软件。
 安装并完成权限设置后，可以先使用下面这组适合 Vim 工作流的映射验证是否正常工作：
 
 1. 打开 Karabiner-Elements Settings 的 **Simple Modifications**。
-2. 为当前使用的键盘添加一个简单映射：将 `Caps Lock` 映射为 `Control`。
-3. 在 **Complex Modifications** 中添加规则，将 `Control + [` 映射为 `Escape`。这样可以用左手小指附近的组合键退出 Vim 的 Insert 模式，也不必频繁移动到键盘左上角。
-4. 打开文本编辑器，先确认 `Caps Lock` 能作为 `Control` 使用，再确认 `Control + [` 能产生 `Escape` 的效果。
+2. 为当前使用的键盘添加一个简单映射：将 `Caps Lock` 映射为 `left_control`。映射后即可在终端与 Vim/Neovim 中直接按 `Caps Lock + [`（即原生 `Ctrl-[`，在 ASCII 层等价于 `Escape`）退出 Insert 模式，无需额外映射 `Control + [`。
+3. 若希望单按 `Caps Lock` 退出 Insert 模式、长按作为 `Control` 使用，可在 **Complex Modifications** 中启用对应的“Change caps_lock to control if pressed with other keys, to escape if pressed alone”规则。
+4. 打开文本编辑器，确认 `Caps Lock` 的映射符合预期。
 5. 如果映射没有生效，打开 Karabiner-EventViewer，确认系统能够识别当前键盘和按键事件。
 
 先验证简单映射，再逐步添加复杂规则。复杂规则可能会改变系统范围内的输入行为，启用前应确认规则的适用设备和应用范围。

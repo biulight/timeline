@@ -1,8 +1,9 @@
 ---
 title: 使用 Shine 快速配置 Ubuntu 服务器
 slug: /shine-ubuntu-server
+description: 使用 Shine 的 minimal profile 在新 Ubuntu 服务器上可预览、可追踪地安装常用命令行工具与 shell 配置。
 authors: biulight
-tags: [Shine, Linux, Ubuntu]
+tags: [shine, linux]
 ---
 
 拿到一台新的 Ubuntu 服务器后，可以用 Shine 统一完成常用命令行工具的安装和 shell profile 配置。相比逐条复制安装脚本，Shine 可以先预览将要执行的步骤，并记录已经初始化的项目，方便之后检查状态。

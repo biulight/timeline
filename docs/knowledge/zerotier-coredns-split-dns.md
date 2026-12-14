@@ -1,6 +1,8 @@
 ---
 title: 使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络
-sidebar_position: 3
+description: 使用自建 ZeroTier、CoreDNS 和 Shine Split-DNS 搭建异地私有域名网络，并按四层链路排查解析故障。
+tags: [zerotier, coredns, dns, networking, shine]
+sidebar_position: 2
 ---
 
 # 使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络
@@ -446,16 +448,19 @@ DNS 成功但应用失败时，检查目标主机是否监听 ZeroTier 地址、
 - 确认 `PRIVATE_DNS_DOMAIN` 不包含协议、端口或通配符；
 - 重新运行 `shine sys apply split-dns --dry-run` 和正式应用；
 - macOS 检查 `scutil --dns`，Ubuntu 检查 `resolvectl status`，Windows 检查有效 NRPT；
-- 清理系统 DNS 缓存，或断开并重新连接网络后再试。
+- 清理系统 DNS 缓存，或断开并重新连接网络后再试。在 macOS 上，`dscacheutil -flushcache` 有时不足以清掉 `mDNSResponder` 对新记录的负缓存（NXDOMAIN），必要时可执行 `sudo killall -HUP mDNSResponder` 重新触发解析。
 
 ### 浏览器或代理软件仍然解析失败
 
 部分浏览器的安全 DNS、代理客户端和 VPN 会绕过或接管系统解析器。先用系统命令确认
 Split-DNS 正常，再让代理软件对 `home.example.internal` 使用系统 DNS 或配置同等的私有域
-规则。不要把私有记录发布到公共 DNS 来规避客户端配置。
+规则（例如 Proxifier 需同时留意 `Resolve/ExclusionList` 与 `RuleList/Targets` 的作用域差异）。终端命令命中本地代理时，见[终端代理误拦截 ZeroTier 私有域名的排查与修复](./terminal-proxy-no-proxy-zerotier.md)。不要把私有记录发布到公共 DNS 来规避客户端配置。
 
 ## 参考资料
 
+- [CoreDNS 新增记录在 macOS 仍报 NXDOMAIN 排障复盘](/blog/coredns-new-record-mdnsresponder-cache)
+- [使用 step-ca 为受控私网签发和自动续期证书](./step-ca-internal-certificate.md)
+- [终端代理误拦截 ZeroTier 私有域名的排查与修复](./terminal-proxy-no-proxy-zerotier.md)
 - [Jonnyan404/zerotier-planet](https://github.com/Jonnyan404/zerotier-planet)
 - [zerotier-planet 客户端配置说明](https://github.com/Jonnyan404/zerotier-planet/blob/main/%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95.md)
 - [CoreDNS file 插件](https://coredns.io/plugins/file/)

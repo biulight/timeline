@@ -23,4 +23,4 @@ Vim 不只存在于专门打开的编辑器中。许多命令行工具会在需�
 
 如果你使用 Mac，并且希望进一步改造系统级键位，例如把 Caps Lock 改成 Escape 或 Hyper Key，或者让快捷键在不同应用之间保持一致，那么 [Karabiner-Elements](./preface/karabiner-elements.md) 也是值得尽早了解的前置工具。它不是 Vim/Neovim 的依赖；只在应用内使用 Vim 模式时，可以暂时不安装。
 
-建议先从 [Vim 起步](./vim/起步.md) 开始，再根据使用场景学习 [VS Code 中使用 Vim](./preface/vscode.md)、[JetBrains IDE 中使用 Vim](./preface/jetbrains.md)、[Obsidian 中的 Vim](./macApp/10%20Obsidian中的vim.md) 或 [终端中使用 AstroNvim](./preface/terminal-astronvim.md)。
+建议先从 [Vim 起步](./vim/起步.md) 开始，再根据使用场景学习 [VS Code 中使用 Vim](./preface/vscode.md)、[JetBrains IDE 中使用 Vim](./preface/jetbrains.md)、[Obsidian 中的 Vim](./macApp/obsidian-vim-mode.md) 或 [终端中使用 AstroNvim](./preface/terminal-astronvim.md)。

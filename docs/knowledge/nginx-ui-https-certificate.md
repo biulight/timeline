@@ -1,6 +1,8 @@
 ---
 title: 使用 acme.sh 为 Nginx UI 管理的站点配置 HTTPS
-sidebar_position: 5
+description: 使用 acme.sh DNS-01 签发并自动续期公网 HTTPS 证书，与 Nginx UI 解耦并提供备份、校验与回滚步骤。
+tags: [nginx, tls, acme, https, operations]
+sidebar_position: 4
 ---
 
 # 使用 acme.sh 为 Nginx UI 管理的站点配置 HTTPS
@@ -120,7 +122,7 @@ export Ali_Key Ali_Secret
   -d app.example.com
 ```
 
-上面的 Bash 提示会隐藏输入，避免把真实凭据直接写进命令历史。acme.sh 会为续期保存 DNS API
+上面的 Bash 提示会隐藏输入，避免把真实凭据直接写进命令历史。这里显式指定 `--server letsencrypt` 是因为 `acme.sh` v3 起默认 CA 为 ZeroSSL，不显式指定时会走 ZeroSSL 并触发额外的 EAB 注册。acme.sh 会为续期保存 DNS API
 凭据，因此 root 的 acme.sh 目录及其备份也必须按敏感数据保护。
 
 如果权威 DNS 实际由 DNSPod 管理，应改用 DNSPod 对应的 `dns_dp` 和官方文档列出的凭据
@@ -287,4 +289,5 @@ sudo nginx -t && sudo systemctl reload nginx
 - [acme.sh 官方仓库与用法](https://github.com/acmesh-official/acme.sh)
 - [Let’s Encrypt Challenge Types](https://letsencrypt.org/docs/challenge-types/)
 - [本次 HTTPS 配置与 Nginx UI 踩坑复盘](/blog/nginx-ui-https-certificate)
+- [使用 step-ca 为受控私网签发和自动续期证书](./step-ca-internal-certificate.md)（受控私网场景）
 

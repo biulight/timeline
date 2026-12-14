@@ -39,6 +39,7 @@ const config = {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: '/',
+          showLastUpdateTime: true,
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           // editUrl:
@@ -48,7 +49,7 @@ const config = {
           path: 'blog',
           routeBasePath: 'blog',
           showReadingTime: true,
-          blogSidebarTitle: 'All our posts',
+          blogSidebarTitle: '全部文章',
           blogSidebarCount: 'ALL',
           feedOptions: {
             type: 'all',
@@ -100,31 +101,24 @@ const config = {
             position: 'left',
             label: '知识库',
           },
-          {
-            type: 'docSidebar',
-            sidebarId: 'frontend',
-            position: 'left',
-            label: '前端',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'learning',
-            position: 'left',
-            label: '学习',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'developing',
-            position: 'left',
-            label: '开发',
-          },
           { to: '/blog', label: '博客', position: 'left' },
+          {
+            label: '专题',
+            position: 'left',
+            items: [
+              {
+                type: 'docSidebar',
+                sidebarId: 'learning',
+                label: '键盘工作流',
+              },
+            ],
+          },
           // {
           //   type: 'docsVersionDropdown',
           //   position: 'right',
           // },
           {
-            href: 'https://github.com/biulight/blog',
+            href: 'https://github.com/biulight/timeline',
             label: 'GitHub',
             position: 'right',
           },
@@ -146,8 +140,8 @@ const config = {
                 to: '/knowledge',
               },
               {
-                label: '前端',
-                to: '/frontend',
+                label: '键盘工作流',
+                to: '/learning/keyboardHero',
               },
             ],
           },
@@ -177,7 +171,7 @@ const config = {
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/biulight/blog',
+                href: 'https://github.com/biulight/timeline',
               },
             ],
           },

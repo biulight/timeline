@@ -1,0 +1,79 @@
+ai:
+  label: AI 工程
+  permalink: /ai
+  description: AI 辅助研发、生产落地与交付流程实践。
+
+archived:
+  label: 已归档
+  permalink: /archived
+  description: 历史记录与过时方案归档，仅供参考，不建议直接用于新环境。
+
+ci-cd:
+  label: CI/CD
+  permalink: /ci-cd
+  description: 持续集成、自动化构建与发布部署实践。
+
+dns:
+  label: DNS
+  permalink: /dns
+  description: 私有 DNS、Split-DNS 与域名解析排查记录。
+
+docker:
+  label: Docker
+  permalink: /docker
+  description: 容器化部署、网络与镜像代理实践。
+
+frontend:
+  label: 前端工程
+  permalink: /frontend
+  description: 前端框架、构建工具链、迁移与浏览器行为实践。
+
+git:
+  label: Git & GitHub
+  permalink: /git
+  description: Git、SSH 与 GitHub 协作实践。
+
+https:
+  label: HTTPS & TLS
+  permalink: /https
+  description: 证书签发、ACME 与 HTTPS 排障实践。
+
+linux:
+  label: Linux
+  permalink: /linux
+  description: Linux 服务器配置、服务管理与运维实践。
+
+macos:
+  label: macOS
+  permalink: /macos
+  description: macOS 系统网络、DNS 与本地开发环境实践。
+
+migration:
+  label: 系统迁移
+  permalink: /migration
+  description: 生产系统升级与分阶段迁移复盘。
+
+nas:
+  label: NAS
+  permalink: /nas
+  description: QNAP 等 NAS 设备的容器与网络实践。
+
+nginx:
+  label: Nginx
+  permalink: /nginx
+  description: Nginx 与 Nginx UI 站点及证书管理。
+
+shine:
+  label: Shine
+  permalink: /shine
+  description: Shine 工具链在实际环境中的使用实践。
+
+troubleshooting:
+  label: 故障排查
+  permalink: /troubleshooting
+  description: 真实生产与开发环境故障的定位时间线与复盘。
+
+vue:
+  label: Vue
+  permalink: /vue
+  description: Vue 生态升级、架构与工程化实践。

@@ -1,6 +1,8 @@
 ---
 title: 在 macOS 和 Windows 使用 YubiKey OpenPGP
-sidebar_position: 2
+description: 在 macOS 与 Windows 上接入已有 OpenPGP 私钥的 YubiKey，配置 GPG 信任与 pinentry，并验证加解密与 Shine 密钥工作流。
+tags: [yubikey, gpg, security, macos, windows, shine]
+sidebar_position: 8
 ---
 
 # 在 macOS 和 Windows 使用 YubiKey OpenPGP
@@ -23,11 +25,13 @@ PIN 连续输错会消耗重试次数。不要尝试猜测 PIN，也不要执行
 
 ## macOS 安装
 
-通过 Homebrew 安装 GnuPG 和独立的 YubiKey Manager CLI：
+通过 Homebrew 安装 GnuPG、图形化 PIN 输入组件和独立的 YubiKey Manager CLI：
 
 ```bash
-brew install gnupg ykman
+brew install gnupg pinentry-mac ykman
 ```
+
+若在非交互终端、Git 或 IDE 中调用 GPG 出现 `Inappropriate ioctl for device`，可在 `~/.gnupg/gpg-agent.conf` 中指定 `pinentry-program $(brew --prefix)/bin/pinentry-mac` 并重启 `gpg-agent`，或在 shell 配置中导出 `export GPG_TTY=$(tty)`。
 
 也可以分别使用 [GnuPG 官方列出的 macOS 安装包](https://gnupg.org/download/)和
 [Yubico 官方 ykman 安装包](https://docs.yubico.com/software/yubikey/tools/ykman/Install_ykman.html)。
@@ -83,6 +87,8 @@ gpg --list-secret-keys --keyid-format long
 这些标记不表示设备中的私钥被复制到了电脑。核对公钥指纹与 `gpg --card-status` 显示的密钥一致。
 
 如果公钥来自文件以外的渠道，必须通过可信渠道核对完整指纹后再使用。
+
+新导入的公钥默认信任度为 `unknown`，直接加密时会触发交互确认（在非交互脚本或 Shine 中可能直接失败）。确认指纹归属本人后，运行 `gpg --edit-key <完整指纹>`，输入 `trust` 选择 `5`（ultimate）并 `save` 保存。
 
 ## 验证加密和解密
 
@@ -178,6 +184,7 @@ Windows PowerShell 使用相同命令。该操作重启 `gpg-agent` 和 `scdaemo
 `shine env secret encrypt --backend gpg -r <完整指纹>` 临时覆盖配置。Shine 调用的是当前终端 PATH 中的
 `gpg`，因此应先在同一个终端完成上述 GPG 测试。
 
-YubiKey OpenPGP 的 PIN、触摸策略和管理命令以
-[Yubico 官方 OpenPGP 命令参考](https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html)
-为准。
+## 参考资料
+
+- [Yubico 官方 OpenPGP 命令参考](https://docs.yubico.com/software/yubikey/tools/ykman/OpenPGP_Commands.html)
+- [Shine 环境变量与密钥](https://biulight.github.io/shine/zh-Hans/guides/environment)

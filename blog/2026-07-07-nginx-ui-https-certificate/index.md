@@ -1,8 +1,9 @@
 ---
 title: 给 Nginx UI 配置 HTTPS：从界面申请失败到拆开证书签发链路
 slug: /nginx-ui-https-certificate
+description: 复盘给 Nginx UI 管理的站点配置 HTTPS 时从界面申请失败到拆分 acme.sh 签发与站点管理链路的排查过程。
 authors: biulight
-tags: [Nginx UI, HTTPS, ACME, Troubleshooting]
+tags: [nginx, https, troubleshooting]
 ---
 
 这次原本只想给一个已经由 Nginx UI 管理的站点加上 HTTPS，最后却依次排查了
@@ -46,7 +47,7 @@ systemctl status nginx --no-pager
 - 系统递归 DNS 是否已经看到新记录；
 - 证书与私钥是否以 Nginx UI 能识别的方式落盘。
 
-这次对话中的日志先后指向不同环节。切换 CA 后错误表现会变化，但这并不能修复域名验证；
+排查过程中的日志先后指向不同环节。切换 CA 后错误表现会变化，但这并不能修复域名验证；
 DNS 页面能登录也不代表 API 凭据有修改记录的权限；浏览器能打开域名，也不代表 ACME
 验证节点能获得期望的 TXT 或 HTTP 响应。
 

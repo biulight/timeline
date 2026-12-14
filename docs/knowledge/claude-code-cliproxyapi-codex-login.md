@@ -1,6 +1,8 @@
 ---
 title: 通过 CLIProxyAPI 让 Claude Code 使用 GPT
-sidebar_position: 7
+description: 通过本机 CLIProxyAPI 代理让 Claude Code 使用 Codex OAuth 上游模型，厘清两层认证与常见排障边界。
+tags: [ai, claude-code, proxy, cli]
+sidebar_position: 10
 ---
 
 # 通过 CLIProxyAPI 让 Claude Code 使用 GPT
@@ -24,7 +26,10 @@ Codex OAuth 凭据，而是通过本地代理间接使用它。
 - 用于登录的 OpenAI 账号可以使用 Codex；
 - 浏览器能够访问 OpenAI 登录页面；
 - 本机 OAuth 回调端口 `1455` 没有被占用；
-- 已准备一个仅供本地客户端访问 CLIProxyAPI 的随机 API key。
+- 已准备一个仅供本地客户端访问 CLIProxyAPI 的随机 API key；
+- 下文验证与排障命令还会用到 `jq` 与 `rg`（或改用标准 `grep -E`）。
+
+> 时效边界：本文依赖第三方协议转换层与上游模型 ID，接口字段和可用模型会随版本变化；若行为与下文不一致，请优先核对当前 CLIProxyAPI 与 Claude Code 的最新文档。
 
 先确认当前 CLIProxyAPI 版本支持 Codex OAuth：
 
@@ -174,9 +179,8 @@ test -n "${ANTHROPIC_AUTH_TOKEN:-}" && echo 'ANTHROPIC_AUTH_TOKEN is set'
 - Claude Code 已发出请求，但收到 `401`、`403` 或模型不存在：重点检查 CLIProxyAPI
   的本地 API key、Codex OAuth 凭据、上游网络和模型列表。
 
-## 相关内容
+## 参考资料
 
 - [CLIProxyAPI：基础配置与监听地址](https://help.router-for.me/configuration/basic)
-
 - [CLIProxyAPI：Codex（OpenAI via OAuth）](https://help.router-for.me/configuration/provider/codex)
 - [Anthropic：LLM gateway configuration](https://docs.anthropic.com/en/docs/claude-code/llm-gateway)

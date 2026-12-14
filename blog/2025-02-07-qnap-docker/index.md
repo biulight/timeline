@@ -1,7 +1,9 @@
 ---
-title: 拯救你的Docker
+title: 为 QNAP NAS 的 Container Station 配置 Docker 代理
+slug: /qnap-docker-proxy
+description: 通过修改 QNAP Container Station 的 docker.json 配置代理，解决 NAS 环境下拉取 Docker 镜像失败的问题。
 authors: biulight
-tags: [Linux, Docker, QNAP]
+tags: [linux, docker, nas]
 ---
 
 威联通 Docker 国内无法拉取镜像？
@@ -10,11 +12,11 @@ tags: [Linux, Docker, QNAP]
 
 ## 背景
 
-由于众所周知的原因，国内拉取 docker 镜像愈发可困难，网上现有的教程涉及 NAS 的极少，为了能愉快的使用 NAS，我进行了大量尝试，终于找到了可用的方法，顺手记录下，分享给各位苦苦挣扎的道友。
+由于网络环境限制，国内拉取 Docker 镜像愈发困难，网上现有的教程涉及 NAS 的极少，经过排查验证后整理出在 QNAP Container Station 中配置代理的方法。
 
 ## 常见的方案
 
-现有环境下，想成功拉取镜像，无非使用魔法或者换国内镜像。
+现有环境下，想成功拉取镜像，通常通过配置代理或切换可用镜像源解决。
 
 ### 使用代理
 

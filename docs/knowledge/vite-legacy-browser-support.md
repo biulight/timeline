@@ -1,6 +1,8 @@
 ---
-sidebar_position: 20
-id: 20
+title: Vite 兼容低版本浏览器
+description: 拆解语法降级、运行时 polyfill 与 Vue 3 框架下限，安全配置 @vitejs/plugin-legacy 兼容旧版现代浏览器。
+tags: [frontend, vite, vue, browser-compat]
+sidebar_position: 11
 ---
 
 # Vite 兼容低版本浏览器

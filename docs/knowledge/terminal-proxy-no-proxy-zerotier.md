@@ -1,6 +1,8 @@
 ---
 title: 终端代理误拦截 ZeroTier 私有域名的排查与修复
-sidebar_position: 4
+description: 排查命令行工具访问 ZeroTier 私有域名或内网地址时被本地代理拦截的原因，并配置可靠的 NO_PROXY 绕过规则。
+tags: [proxy, zerotier, dns, networking, shine]
+sidebar_position: 3
 ---
 
 # 终端代理误拦截 ZeroTier 私有域名的排查与修复
@@ -151,8 +153,8 @@ env | rg '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|NO_PROXY|http_proxy|https_proxy|all
 - 如果域名本身无法解析，优先检查私有 DNS、Split-DNS 或 ZeroTier 网络配置；
 - 如果域名能解析，但请求仍进入本地代理，继续检查 `NO_PROXY` / `no_proxy` 是否真的包含了目标后缀或地址段，以及当前 shell 是否已经重新加载。
 
-若你是在阅读一篇踩坑记录后找到这里，也可以回看对应博客，了解这个问题在真实使用中的表现方式：
+## 参考资料
 
-- [终端代理没有排除 ZeroTier 私有域名，结果请求被本地代理拦截](/blog/terminal-proxy-no-proxy-zerotier)
-
+- [使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络](./zerotier-coredns-split-dns.md)
+- [使用 step-ca 为受控私网签发和自动续期证书](./step-ca-internal-certificate.md)
 - [curl：NO_PROXY 与 CIDR 支持](https://curl.se/libcurl/c/CURLOPT_NOPROXY.html)

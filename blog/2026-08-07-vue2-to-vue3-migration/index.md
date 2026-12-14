@@ -1,8 +1,9 @@
 ---
 title: keystone-web 从 Vue 2 到 Vue 3：一场两段式迁移的复盘
 slug: /vue2-to-vue3-migration
+description: 复盘 331 个 Vue 组件的生产管理后台从 Vue 2.x 经 Vue 2.7 + Rsbuild 过渡到 Vue 3 的两段式迁移策略与运行时排坑。
 authors: biulight
-tags: [Vue, Vue 2, Vue 3, Element Plus, Rsbuild, Migration]
+tags: [vue, frontend, migration]
 ---
 
 把一个有 331 个 `.vue` 组件、仍在持续迭代的管理后台从 Vue 2 迁到 Vue 3，最危险的想法是：

@@ -1,7 +1,8 @@
 ---
 title: 设计可复用的 GitHub Actions 流程
-description: 为 Web、CLI 与桌面 App 设计可维护的 CI、部署、签名和 Release 流程
-sidebar_position: 1
+description: 为 Web、CLI 与桌面 App 设计可维护的 CI、部署、签名和 Release 流程。
+tags: [github-actions, ci-cd, release, tauri, rust]
+sidebar_position: 6
 ---
 
 # 设计可复用的 GitHub Actions 流程
