@@ -16,7 +16,7 @@ sidebar_position: 1
 ## 已发布
 
 - [Shine](/products/shine)：统一管理脚本工具、应用配置和项目环境，让敏感信息加密保存、按需使用；完整中英文手册由 Shine 仓库独立发布。
-- [age-plugin-phone](/products/age-plugin-phone)：让手机在配对的电脑解密 age 文件时向你请求确认，目前仅供测试。
+- [age-plugin-phone](/products/age-plugin-phone)：配合手机端 Lumekey，在配对电脑解密 age 文件时通过手机生物识别逐次确认（目前仅供测试）；完整中英文手册由产品仓库独立发布。
 
 <!--
 暂未上线的产品手册入口，发布前不要出现在页面正文。
