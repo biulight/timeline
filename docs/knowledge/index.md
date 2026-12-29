@@ -38,6 +38,7 @@ description: 跨项目复用的网络、TLS 证书、CI/CD、终端安全与前�
 ## 终端、安全与 AI 工具
 
 - [在 macOS 和 Windows 使用 YubiKey OpenPGP](./yubikey-openpgp.md)：在新设备接入已有 OpenPGP 私钥的 YubiKey，完成 GPG 与 Shine 密钥验证。
+- [在 macOS 上用 Secure Enclave 和 YubiKey 分开管理 SSH 身份](./macos-hardware-ssh.md)：分别验证自动化、Touch ID 管理、跨设备登录和备用钥匙恢复。
 - [让 Windows SSH 登录默认使用 PowerShell 7](./windows-ssh-powershell.md)：将 Windows OpenSSH Server 默认 Shell 切换为 PowerShell 7，附变更前快照与双分支回滚。
 - [通过 CLIProxyAPI 让 Claude Code 使用 GPT](./claude-code-cliproxyapi-codex-login.md)：通过本机 CLIProxyAPI 代理接入 Codex OAuth 上游，梳理两层认证与排障边界。
 

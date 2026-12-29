@@ -28,7 +28,8 @@ projects:
       - crates/desktop/src/main.rs
       - crates/desktop/src/age_identity.rs
       - crates/desktop/src/transport_policy.rs
-      - docs/releases/v0.1.0-beta.2.md
+      - docs/manual/reference/releases.md
+      - docs/releases
       - Cargo.toml
     last_migrated_ref: e08d631b33bd0c16948ca26275bc851b0bf56c15
     last_migrated_version: 0.1.0-beta.2
