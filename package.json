@@ -1,7 +1,7 @@
 {
   "name": "@biulight/blog",
   "private": true,
-  "packageManager": "pnpm@11.7.0",
+  "packageManager": "pnpm@11.29.2",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -15,7 +15,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@docsearch/react": "^3.8.3",
+    "@docsearch/react": "^5.0.0",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/plugin-content-blog": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
