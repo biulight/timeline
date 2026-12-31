@@ -1,6 +1,6 @@
 ---
 title: 使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络
-description: 使用自建 ZeroTier、CoreDNS 和 Shine Split-DNS 搭建异地私有域名网络，并按四层链路排查解析故障。
+description: 使用自建 ZeroTier 与 CoreDNS 搭建异地私有域名网络，支持通过 ZeroTier 控制器下发 DNS 或使用 Shine Split-DNS 配置客户端，并按四层链路排查解析故障。
 tags: [zerotier, coredns, dns, networking, shine]
 sidebar_position: 2
 ---
@@ -11,30 +11,41 @@ sidebar_position: 2
 只把私有域名交给 CoreDNS。完成后，可以使用
 `nas.home.example.internal` 访问异地服务，同时继续使用原来的 DNS 解析互联网域名。
 
+如果 Mac 和 NAS 已加入同一个 ZeroTier 网络，只想在访达里打开共享文件夹，可以先试试
+[通过 Bonjour 和 ZeroTier 发现并挂载 NAS](./macos-zerotier-bonjour-nas.md)。
+只要能发现并连接 SMB 共享，就无需为此部署 CoreDNS。需要让多台设备通过统一的私有域名访问服务时，再继续本文。
+
 本文使用自建 `zerotier-planet`，而不是 ZeroTier 官方托管的根服务器。示例中的网络 ID、
 地址和路径都是占位值，执行前必须替换。
 
-这里有一个关键限制：本文使用的自建 ZeroTier 控制器不能为网络成员配置和下发 DNS。
-控制器可以授权成员、分配 ZeroTier 地址，但部署 CoreDNS 后，客户端并不会自动使用它。
-因此还需要在每台客户端执行 `shine sys apply split-dns`，把私有域名后缀定向到 CoreDNS；
-这正是本文引入 Shine 的原因。
+在客户端接入 CoreDNS 时，有两种 Split-DNS 配置方式，按需二选一即可：
+
+- **通过自建 ZeroTier 控制器下发 DNS**：在 `ztncui` 控制台为网络配置 `Domain` 和
+  `Servers`，并在客户端打开 `Allow DNS Configuration`（命令行对应 `allowDNS=1`）。
+  macOS、Windows 等支持 ZeroTier 托管 DNS 的客户端会自动接收并应用该规则，无需额外工具。
+- **使用 Shine 应用客户端 Split-DNS**：通过 `shine sys apply split-dns` 直接管理本机
+  Split-DNS 规则。适合标准 Linux 节点（`zerotier-one` 默认不会自动改写系统解析器），或需要
+  跨 macOS、Ubuntu 和 Windows 统一预览、同步与受管卸载规则的场景。
 
 ## 方案如何工作
 
 一次私有域名访问经过以下链路：
 
-1. Shine 在客户端创建的 Split-DNS 规则匹配 `home.example.internal`。
+1. 客户端生效的 Split-DNS 规则（由 ZeroTier 控制器下发并在客户端开启
+   `Allow DNS Configuration`，或由 Shine 创建）匹配 `home.example.internal`。
 2. 系统把查询发给 ZeroTier 地址 `<DNS_ZEROTIER_IP>`，其他域名仍使用原 DNS。
 3. CoreDNS 返回目标设备的 ZeroTier 地址，例如 `<NAS_ZEROTIER_IP>`。
 4. 客户端通过 ZeroTier 加密网络访问目标服务。
 
 各组件的职责彼此独立：
 
-- `zerotier-planet` 提供自建 Planet 和网络控制器，但不向成员下发 DNS；
-- ZeroTier 给跨地点设备建立三层可达的私网；
+- `zerotier-planet` 提供自建 Planet 和网络控制器（`ztncui`），支持授权成员、分配地址，
+  以及配置并向成员下发 DNS；
+- ZeroTier 给跨地点设备建立三层可达的私网，并在客户端开启 `Allow DNS Configuration`
+  时应用控制器下发的 DNS 配置；
 - CoreDNS 保存私有域名记录；
-- Shine 补上控制器缺失的 DNS 配置能力，在客户端安全地创建、重应用和移除
-  Split-DNS 规则。
+- Shine（可选）用于在客户端以声明式方式创建、同步、重应用和移除 Split-DNS 规则，
+  适合需要跨平台统一管理或不依赖 ZeroTier 托管 DNS 的场景。
 
 Split-DNS 匹配的是域名后缀。`nas` 不会自动匹配
 `home.example.internal`，后续测试和应用配置都应使用完整域名
@@ -45,7 +56,7 @@ Split-DNS 匹配的是域名后缀。`nas` 不会自动匹配
 - 一台具有固定公网 IP 的 Linux 服务器，用于运行 `zerotier-planet`；
 - 已安装 Docker、Docker Compose 插件和 Git；
 - 一台已加入 ZeroTier 网络的 Linux 主机，用于运行 CoreDNS；
-- 客户端已安装 Shine；本文中的命令与配置按 2.7.2 核对；
+- （可选，仅采用 Shine 管理客户端 Split-DNS 或 CoreDNS 配置时）已安装 Shine；本文中的命令与配置按 3.0.0 核对；
 - 可以控制 Planet 服务器和 DNS 主机的防火墙。
 
 先规划并记录这些值：
@@ -59,7 +70,7 @@ Split-DNS 匹配的是域名后缀。`nas` 不会自动匹配
 | `<NAS_ZEROTIER_IP>` | 示例 NAS 的 ZeroTier 地址 | `10.147.0.20` |
 
 不要直接复制示例网络 ID。私有域统一使用 `home.example.internal`；如果改成自己的域名，
-必须同步修改 CoreDNS 区域文件和 Shine 环境变量。
+必须同步修改 CoreDNS 区域文件，以及 ZeroTier 控制器 DNS 配置或 Shine 环境变量。
 
 ## 部署自建 zerotier-planet
 
@@ -93,9 +104,9 @@ docker compose ps
 `<ZEROTIER_NETWORK_ID>`。成员加入后还需要在控制台勾选 `Authorized`，否则客户端即使
 显示已加入，也不会获得可用地址。
 
-这个控制台没有可供网络成员使用的 DNS 下发配置。不要预期成员授权后会自动解析
-`home.example.internal`；控制台只完成组网，DNS 服务和客户端 Split-DNS 将在后续步骤
-分别配置。
+`ztncui` 控制台支持在网络详情页的 `dns` 区域配置 `Domain` 和 `Servers` 并下发给成员。
+先完成组网和 CoreDNS 部署、确认 `<DNS_ZEROTIER_IP>` 可达后，再在后续步骤配置控制器
+DNS 下发或客户端 Split-DNS。
 
 自建 Planet 会替换客户端信任的根服务器集合。升级 ZeroTier 或这个第三方项目之前，应先
 备份控制器数据和当前 `planet` 文件，并阅读双方的兼容性说明。商业使用还应核对 ZeroTier
@@ -203,6 +214,7 @@ services:
 
 ```text title="Corefile"
 home.example.internal:53 {
+    reload
     errors
     log
     file /etc/coredns/db.home.example.internal home.example.internal {
@@ -218,9 +230,12 @@ home.example.internal:53 {
 }
 ```
 
-第一个区块权威解析私有区域。第二个区块定义有人直接向 CoreDNS 查询非私有域名时的处理
-方式；Split-DNS 客户端通常不会把这类查询发送到这里。若不需要递归解析，可以删除第二个
-区块，让非私有查询直接失败。
+第一个区块权威解析私有区域，并启用 `reload` 插件：CoreDNS 会定期检查整个 `Corefile`
+的变更（默认每 30 秒）并自动热重载，无需手动重启容器；前提是像上面的 `docker-compose.yml`
+一样以目录方式挂载 `./config:/etc/coredns:ro`（而非单文件挂载），避免替换文件后出现
+inode 漂移。第二个区块定义有人直接向 CoreDNS 查询非私有域名时的处理方式；Split-DNS
+客户端通常不会把这类查询发送到这里。若不需要递归解析，可以删除第二个区块，让非私有查询
+直接失败。
 
 `db.home.example.internal`：
 
@@ -265,11 +280,132 @@ UDP 和 TCP 查询都应返回 `<NAS_ZEROTIER_IP>`。
 客户端查询。从允许和不允许的来源分别验证 UDP/TCP 53；若主机同时有公网地址，还应从
 公网侧验证该地址的 53 端口不可达，避免成为开放递归 DNS。
 
+### 可选：使用 Shine 私有 Overlay 管理整套 CoreDNS 配置
+
+如果你已经在用 Shine 和私有 Git overlay 仓库，可以把整套 CoreDNS 配置封装为自定义
+App preset（例如 `app/docker-coredns/`），方便版本管理、迁移和多台 CoreDNS 同步：
+
+```text
+app/docker-coredns/
+├── shine.toml
+├── .env
+├── docker-compose.yml
+└── config/
+    ├── Corefile
+    └── db.home.example.internal
+```
+
+`docker-compose.yml` 与 `config/` 沿用上文内容，`.env` 使用模板变量：
+
+```dotenv title="app/docker-coredns/.env"
+DNS_ZEROTIER_IP=@@DNS_ZEROTIER_IP@@
+```
+
+`shine.toml`：
+
+```toml title="app/docker-coredns/shine.toml"
+metadata_schema_version = 2
+description = "CoreDNS Docker Compose stack"
+dest = { linux = "/opt/coredns" }
+
+[permissions]
+schema_version = 1
+administrator = true
+
+[[files]]
+source = ".env"
+transforms = ["template"]
+requires_admin = true
+restart_hint = "执行 docker compose up -d 使 .env 变更生效。"
+
+[[files]]
+source = "docker-compose.yml"
+requires_admin = true
+restart_hint = "审阅变更后执行 docker compose up -d 启动或重建 CoreDNS 容器。"
+
+[[files]]
+source = "config/Corefile"
+requires_admin = true
+
+[[files]]
+source = "config/db.home.example.internal"
+requires_admin = true
+```
+
+在服务器配置私有仓库的只读拉取凭据（如只读 Deploy Key）后，首次部署或迁移执行：
+
+```bash
+shine preset overlay link --git <PRIVATE_OVERLAY_REPOSITORY>
+shine preset pull
+shine env set DNS_ZEROTIER_IP <DNS_ZEROTIER_IP> --global
+shine app install docker-coredns --dry-run
+shine app install docker-coredns
+cd /opt/coredns && docker compose up -d
+```
+
+单台 CoreDNS 也可直接把 `DNS_ZEROTIER_IP` 写入 overlay 的 `shine.env.toml`；多台
+CoreDNS 时，各主机用 `--global` 分别指定本机 ZeroTier 地址即可共用同一份 preset。
+
+后续在本地修改 overlay 并推送，到服务器执行：
+
+```bash
+shine update app/docker-coredns --pull --diff
+shine upgrade app/docker-coredns --pull
+```
+
+改 `config/Corefile` 或区域文件时，CoreDNS 会自动热重载；改 `docker-compose.yml`
+或 `.env` 时，按提示执行 `docker compose up -d` 即可。更多写法与权限选项见
+[Shine 自定义预设](https://biulight.github.io/shine/zh-Hans/guides/custom-presets)。
+
+## 通过 ZeroTier 控制器下发 DNS
+
+CoreDNS 此时已经能回答私有域名。自建 ZeroTier 控制器（`ztncui`）可以直接把私有域名和
+DNS 地址下发给网络成员；客户端只需开启 `Allow DNS Configuration` 即可接收并应用，无需
+额外配置 Shine。
+
+### 1. 在 `ztncui` 控制台配置网络 DNS
+
+打开 `http://<PLANET_SERVER_IP>:4000`，进入目标网络 `<ZEROTIER_NETWORK_ID>` 的 `dns`
+设置页（`Change DNS configuration`），填写以下两项并点击 `Submit`：
+
+- `Domain`：`home.example.internal`
+- `Servers`：`<DNS_ZEROTIER_IP>`（如有多台 CoreDNS，可按行填写多个地址）
+
+### 2. 在客户端打开 `Allow DNS Configuration`
+
+ZeroTier 客户端默认不会启用控制器下发的 DNS 配置，需要为目标网络单独打开：
+
+- **macOS / Windows 图形界面**：点击菜单栏或系统托盘中的 ZeroTier 图标，找到目标网络并勾选
+  `Allow DNS Configuration`。控制器下发成功后，网络信息中会显示
+  `DNS Domain: home.example.internal`。
+- **命令行**（macOS / Linux 加 `sudo`，Windows 在管理员终端使用 `zerotier-cli.bat`）：
+
+```bash
+sudo zerotier-cli set <ZEROTIER_NETWORK_ID> allowDNS=1
+```
+
+检查客户端是否已开启并收到控制器下发的 DNS 配置：
+
+```bash
+sudo zerotier-cli -j listnetworks
+```
+
+在目标网络条目中确认 `"allowDNS": true`，且 `dns` 字段包含 `home.example.internal` 与
+`<DNS_ZEROTIER_IP>`。
+
+- **平台差异**：macOS 和 Windows 启用后会自动配置按域 Split-DNS（Windows 若受域控 GPO
+  限制，需检查 NRPT 策略）；标准 Linux 下的 `zerotier-one` 不会自动改写 `/etc/resolv.conf`
+  或 `systemd-resolved`，需配合 `zerotier-systemd-manager` 等工具，或改用下一节的 Shine
+  Split-DNS。
+- **不要重复配置**：已启用 `Allow DNS Configuration` 的设备，不要再对同一域名运行
+  `shine sys apply split-dns`。
+
 ## 使用 Shine 应用 Split-DNS
 
-CoreDNS 此时已经能回答私有域名，但自建 ZeroTier 控制器不会把它下发给客户端。下面的
-Shine 命令会在当前操作系统创建按域名后缀路由的 DNS 规则：只有
-`home.example.internal` 交给 `<DNS_ZEROTIER_IP>`，其他域名仍沿用系统原来的 DNS。
+需要在 macOS、Ubuntu（原生 `systemd-resolved`）和 Windows 上统一管理本机 Split-DNS
+规则，或在 Linux 上替代 ZeroTier DNS 下发时，使用本方案并保持 ZeroTier 客户端的
+`Allow DNS Configuration` 关闭。下面的 Shine 命令只把 `home.example.internal` 交给
+`<DNS_ZEROTIER_IP>`，其他域名仍沿用系统原 DNS。
 
 ### 通过私有 Overlay 同步配置
 
@@ -410,7 +546,7 @@ Get-DnsClientNrptPolicy -Effective
 ```
 
 确认域名对应的 resolver 或路由域指向 CoreDNS。macOS 的 `dig` 不使用系统的域名专属
-resolver，检查 `/etc/resolver/` 规则是否生效时应使用上述系统查询。
+resolver，检查系统按域解析规则（无论是 ZeroTier 下发还是 `/etc/resolver/`）是否生效时应使用上述系统查询。
 
 ### 4. 访问实际服务
 
@@ -445,8 +581,13 @@ DNS 成功但应用失败时，检查目标主机是否监听 ZeroTier 地址、
 
 ### 直接查询成功，系统查询失败
 
-- 确认 `PRIVATE_DNS_DOMAIN` 不包含协议、端口或通配符；
-- 重新运行 `shine sys apply split-dns --dry-run` 和正式应用；
+- 若使用 ZeroTier 控制器下发 DNS：确认 `ztncui` 网络的 `dns` 已填写正确的 `Domain` 和
+  `Servers`，且客户端已打开 `Allow DNS Configuration`（用 `zerotier-cli -j listnetworks`
+  确认 `"allowDNS": true` 与 `dns` 字段）；Linux 端标准 `zerotier-one` 不会自动写入系统
+  解析器，需配合辅助工具或改用 Shine Split-DNS；
+- 若使用 Shine Split-DNS：确认 `PRIVATE_DNS_DOMAIN` 不包含协议、端口或通配符，并重新运行
+  `shine sys apply split-dns --dry-run` 和正式应用；
+- 确认没有对同一域名同时启用 ZeroTier `Allow DNS Configuration` 和 Shine Split-DNS；
 - macOS 检查 `scutil --dns`，Ubuntu 检查 `resolvectl status`，Windows 检查有效 NRPT；
 - 清理系统 DNS 缓存，或断开并重新连接网络后再试。在 macOS 上，`dscacheutil -flushcache` 有时不足以清掉 `mDNSResponder` 对新记录的负缓存（NXDOMAIN），必要时可执行 `sudo killall -HUP mDNSResponder` 重新触发解析。
 
@@ -465,4 +606,6 @@ Split-DNS 正常，再让代理软件对 `home.example.internal` 使用系统 DN
 - [zerotier-planet 客户端配置说明](https://github.com/Jonnyan404/zerotier-planet/blob/main/%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95.md)
 - [CoreDNS file 插件](https://coredns.io/plugins/file/)
 - [CoreDNS forward 插件](https://coredns.io/plugins/forward/)
+- [CoreDNS reload 插件](https://coredns.io/plugins/reload/)
+- [Shine 使用 Overlay 自定义预设](https://biulight.github.io/shine/zh-Hans/guides/custom-presets)
 - [Shine 初始化与管理系统](https://biulight.github.io/shine/zh-Hans/guides/system-init)

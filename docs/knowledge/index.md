@@ -23,6 +23,7 @@ description: 跨项目复用的网络、TLS 证书、CI/CD、终端安全与前�
 ## 网络与私有 DNS
 
 - [使用 ZeroTier、CoreDNS 和 Shine 搭建异地私有域名网络](./zerotier-coredns-split-dns.md)：搭建自建 ZeroTier + CoreDNS Split-DNS，并按四层链路排查解析故障。
+- [在 macOS 上通过 Bonjour 和 ZeroTier 发现并挂载 NAS](./macos-zerotier-bonjour-nas.md)：在访达中发现并挂载 NAS 的 SMB 共享，了解切网表现，并按需核对实际连接的服务器地址与接口。
 - [终端代理误拦截 ZeroTier 私有域名的排查与修复](./terminal-proxy-no-proxy-zerotier.md)：厘清代理变量与 `NO_PROXY` 绕过规则，解决终端访问私网域名被本地代理拦截。
 
 ## TLS 与证书管理
