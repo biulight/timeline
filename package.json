@@ -1,7 +1,7 @@
 {
   "name": "@biulight/blog",
   "private": true,
-  "packageManager": "pnpm@11.29.2",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
