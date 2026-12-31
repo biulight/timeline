@@ -11,6 +11,10 @@ sidebar_position: 2
 只把私有域名交给 CoreDNS。完成后，可以使用
 `nas.home.example.internal` 访问异地服务，同时继续使用原来的 DNS 解析互联网域名。
 
+如果 Mac 和 NAS 已加入同一个 ZeroTier 网络，只想在访达里打开共享文件夹，可以先试试
+[通过 Bonjour 和 ZeroTier 发现并挂载 NAS](./macos-zerotier-bonjour-nas.md)。
+只要能发现并连接 SMB 共享，就无需为此部署 CoreDNS。需要让多台设备通过统一的私有域名访问服务时，再继续本文。
+
 本文使用自建 `zerotier-planet`，而不是 ZeroTier 官方托管的根服务器。示例中的网络 ID、
 地址和路径都是占位值，执行前必须替换。
 
